@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://chunypk5a35q8"]
+
+[ext_resource type="PackedScene" uid="uid://oy67rn0cumj3" path="res://player.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://bww73pw12rcnt" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://d3tn85j620spl" path="res://enemy.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://j566vgfxje0v" path="res://room.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://n52poxdu7pbd" path="res://counter.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ylyf754umru1" path="res://dodge_event.tscn" id="6_7mycd"]
+
+[node name="Main" type="Node2D" unique_id=1343565387]
+script = ExtResource("1_h2yge")
+enemies = ExtResource("2_1bvp3")
+
+[node name="Player" parent="." unique_id=1531028761 instance=ExtResource("1_0xm2m")]
+motion_mode = 0
+
+[node name="Room" parent="." unique_id=902004216 instance=ExtResource("2_h2yge")]
+position = Vector2(-131, 91)
+
+[node name="Counter" parent="." unique_id=1220767286 instance=ExtResource("5_lquwl")]
+position = Vector2(1136, 387)
+
+[node name="Dodge_event" parent="." unique_id=501384381 instance=ExtResource("6_7mycd")]
+
+[connection signal="increase_counter" from="Player" to="." method="_on_player_increase_counter"]
+[connection signal="body_shape_entered" from="Counter" to="Player" method="_on_counter_body_shape_entered"]

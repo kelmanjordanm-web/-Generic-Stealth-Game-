@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://oy67rn0cumj3"]
+
+[ext_resource type="Script" uid="uid://b281j0pecvres" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://c3aa84t5xngay" path="res://art/dead.png" id="2_dw050"]
+[ext_resource type="Texture2D" uid="uid://do1axehgj3e4k" path="res://art/jump-left.png" id="3_b26j0"]
+[ext_resource type="Texture2D" uid="uid://knb3o47hwda4" path="res://art/jump-right.png" id="4_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://bhcl2c3waqwfk" path="res://art/left-idle.png" id="5_nvl01"]
+[ext_resource type="Texture2D" uid="uid://cg5bgtnkci3rf" path="res://art/left.png" id="6_ivps1"]
+[ext_resource type="Texture2D" uid="uid://msmutrdts8d5" path="res://art/right-idle.png" id="7_urp6f"]
+[ext_resource type="Texture2D" uid="uid://dup82r02a3f6r" path="res://art/right.png" id="8_bwjto"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rffa3"]
+size = Vector2(57, 39)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rffa3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dw050")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_b26j0")
+}],
+"loop": 1,
+"name": &"jump_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_n7ghd")
+}],
+"loop": 1,
+"name": &"jump_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ivps1")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_nvl01")
+}],
+"loop": 1,
+"name": &"left_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_bwjto")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_urp6f")
+}],
+"loop": 1,
+"name": &"right_idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3w670"]
+size = Vector2(57, 39)
+
+[node name="Player" type="CharacterBody2D" unique_id=1531028761]
+motion_mode = 1
+script = ExtResource("1_onrkg")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=616411206]
+position = Vector2(-3.5, 2.5)
+shape = SubResource("RectangleShape2D_rffa3")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=629973019]
+scale = Vector2(0.09624997, 0.09624997)
+sprite_frames = SubResource("SpriteFrames_rffa3")
+animation = &"right_idle"
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2038208401]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Hitbox" type="CollisionShape2D" parent="Hurtbox" unique_id=463082491]
+position = Vector2(-3.5, 2.5)
+shape = SubResource("RectangleShape2D_3w670")
+
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="body_exited" from="Hurtbox" to="." method="_on_hurtbox_body_exited"]
